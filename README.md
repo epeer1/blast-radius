@@ -54,6 +54,12 @@ export ANTHROPIC_API_KEY="sk-ant-..."
   --api-key $OPENAI_API_KEY
 ```
 
+**Model Documentation:**
+- 📚 [OpenAI Models](https://platform.openai.com/docs/models) - `gpt-4o`, `gpt-4-turbo`, `gpt-3.5-turbo`
+- 📚 [Anthropic Models](https://docs.anthropic.com/en/docs/about-claude/models) - `claude-3-5-sonnet`, `claude-3-opus`
+- 📚 [Google Gemini Models](https://ai.google.dev/gemini-api/docs/models/gemini) - `gemini-2.0-flash-exp`, `gemini-1.5-pro`
+- 📚 [Ollama Models](https://ollama.com/library) - `qwen2.5-coder:32b`, `deepseek-coder-v2`, `llama3.1:70b`
+
 **Azure OpenAI**:
 ```bash
 ./blast-radius . \
