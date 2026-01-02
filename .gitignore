@@ -1,7 +1,10 @@
 # Binaries
+blast-radius
+blast-radius.exe
 pr-impact-analyzer
 pr-impact-analyzer.exe
 *.exe
+*.exe~
 *.dll
 *.so
 *.dylib
@@ -31,6 +34,10 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Test outputs
+impact_report.html
+impact_report.json
 
 # Temporary files
 tmp/
