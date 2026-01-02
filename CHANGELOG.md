@@ -25,4 +25,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Multi-Provider**: Switch between OpenAI, Anthropic, Gemini, or local Ollama
 - **Privacy-Focused**: Send only relevant code context, supports local LLMs
 
-[1.0.0]: https://github.com/YOUR-ORG/pr-impact-analyzer/releases/tag/v1.0.0
+[1.0.0]: https://github.com/YOUR-ORG/blast-radius/releases/tag/v1.0.0

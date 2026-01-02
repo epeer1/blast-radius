@@ -1,4 +1,4 @@
-# PR Impact Analyzer
+# Blast Radius
 
 An AI-powered code analysis tool that evaluates Pull Request changes for risk, impact, and architectural concerns.
 
@@ -13,11 +13,11 @@ An AI-powered code analysis tool that evaluates Pull Request changes for risk, i
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-org/pr-impact-analyzer.git
-cd pr-impact-analyzer
+git clone https://github.com/your-org/blast-radius.git
+cd blast-radius
 
 # Build the binary
-go build -o pr-impact-analyzer cmd/cli/main.go
+go build -o blast-radius cmd/cli/main.go
 ```
 
 ## Quick Start
@@ -25,14 +25,14 @@ go build -o pr-impact-analyzer cmd/cli/main.go
 ```bash
 # Analyze a commit using OpenAI
 export OPENAI_API_KEY="sk-..."
-./pr-impact-analyzer . --diff HEAD --api-key $OPENAI_API_KEY
+./blast-radius . --diff HEAD --api-key $OPENAI_API_KEY
 
 # Use Claude (recommended for code analysis)
 export ANTHROPIC_API_KEY="sk-ant-..."
-./pr-impact-analyzer . --diff HEAD --provider anthropic --api-key $ANTHROPIC_API_KEY
+./blast-radius . --diff HEAD --provider anthropic --api-key $ANTHROPIC_API_KEY
 
 # Use local Ollama (privacy-first)
-./pr-impact-analyzer . --diff HEAD --provider ollama --api-url http://localhost:11434
+./blast-radius . --diff HEAD --provider ollama --api-url http://localhost:11434
 ```
 
 ## Supported Providers
@@ -47,7 +47,7 @@ export ANTHROPIC_API_KEY="sk-ant-..."
 
 **Example**:
 ```bash
-./pr-impact-analyzer . \
+./blast-radius . \
   --diff abc123 \
   --provider openai \
   --model gpt-4o \
@@ -56,7 +56,7 @@ export ANTHROPIC_API_KEY="sk-ant-..."
 
 **Azure OpenAI**:
 ```bash
-./pr-impact-analyzer . \
+./blast-radius . \
   --diff abc123 \
   --provider openai \
   --model gpt-4o \
@@ -75,7 +75,7 @@ export ANTHROPIC_API_KEY="sk-ant-..."
 **Example**:
 ```bash
 export ANTHROPIC_API_KEY="sk-ant-..."
-./pr-impact-analyzer . \
+./blast-radius . \
   --diff abc123 \
   --provider anthropic \
   --api-key $ANTHROPIC_API_KEY
@@ -97,7 +97,7 @@ export ANTHROPIC_API_KEY="sk-ant-..."
 **Example**:
 ```bash
 export GEMINI_API_KEY="AIza..."
-./pr-impact-analyzer . \
+./blast-radius . \
   --diff abc123 \
   --provider gemini \
   --api-key $GEMINI_API_KEY
@@ -128,7 +128,7 @@ curl -fsSL https://ollama.com/install.sh | sh
 ollama pull llama3.1:70b
 
 # Run the analyzer
-./pr-impact-analyzer . \
+./blast-radius . \
   --diff abc123 \
   --provider ollama \
   --model llama3.1:70b \
@@ -166,14 +166,14 @@ jobs:
 
       - name: Download Analyzer
         run: |
-          curl -L -o pr-impact-analyzer https://github.com/your-org/pr-impact-analyzer/releases/latest/download/pr-impact-analyzer-linux
-          chmod +x pr-impact-analyzer
+          curl -L -o blast-radius https://github.com/your-org/blast-radius/releases/latest/download/blast-radius-linux
+          chmod +x blast-radius
 
       - name: Run Analysis
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
-          ./pr-impact-analyzer . \
+          ./blast-radius . \
             --diff ${{ github.event.pull_request.head.sha }} \
             --provider anthropic \
             --api-key $ANTHROPIC_API_KEY > analysis.txt
@@ -198,9 +198,9 @@ jobs:
 analyze:
   stage: test
   script:
-    - curl -L -o pr-impact-analyzer https://your-releases/pr-impact-analyzer
-    - chmod +x pr-impact-analyzer
-    - ./pr-impact-analyzer . --diff $CI_COMMIT_SHA --provider anthropic --api-key $ANTHROPIC_API_KEY
+    - curl -L -o blast-radius https://your-releases/blast-radius
+    - chmod +x blast-radius
+    - ./blast-radius . --diff $CI_COMMIT_SHA --provider anthropic --api-key $ANTHROPIC_API_KEY
   only:
     - merge_requests
 ```
@@ -266,5 +266,5 @@ MIT License - See LICENSE file for details.
 
 ## Support
 
-- **Issues**: https://github.com/your-org/pr-impact-analyzer/issues
+- **Issues**: https://github.com/your-org/blast-radius/issues
 - **Docs**: https://docs.your-org.com/pr-analyzer

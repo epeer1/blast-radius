@@ -19,16 +19,16 @@ jobs:
         with:
           fetch-depth: 0
       
-      - name: Download PR Impact Analyzer
+      - name: Download Blast Radius
         run: |
-          wget https://github.com/YOUR-ORG/pr-impact-analyzer/releases/latest/download/pr-impact-analyzer-linux-amd64
-          chmod +x pr-impact-analyzer-linux-amd64
+          wget https://github.com/YOUR-ORG/blast-radius/releases/latest/download/blast-radius-linux-amd64
+          chmod +x blast-radius-linux-amd64
       
       - name: Analyze PR
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
-          ./pr-impact-analyzer-linux-amd64 . \
+          ./blast-radius-linux-amd64 . \
             --diff ${{ github.event.pull_request.head.sha }} \
             --provider openai \
             --api-key $OPENAI_API_KEY \
@@ -62,10 +62,10 @@ pr-analysis:
   stage: test
   image: golang:1.21
   before_script:
-    - wget https://github.com/YOUR-ORG/pr-impact-analyzer/releases/latest/download/pr-impact-analyzer-linux-amd64
-    - chmod +x pr-impact-analyzer-linux-amd64
+    - wget https://github.com/YOUR-ORG/blast-radius/releases/latest/download/blast-radius-linux-amd64
+    - chmod +x blast-radius-linux-amd64
   script:
-    - ./pr-impact-analyzer-linux-amd64 . --diff $CI_COMMIT_SHA --provider openai --api-key $OPENAI_API_KEY
+    - ./blast-radius-linux-amd64 . --diff $CI_COMMIT_SHA --provider openai --api-key $OPENAI_API_KEY
   only:
     - merge_requests
 ```
@@ -88,9 +88,9 @@ pipeline {
         stage('Analyze PR') {
             steps {
                 sh '''
-                    wget https://github.com/YOUR-ORG/pr-impact-analyzer/releases/latest/download/pr-impact-analyzer-linux-amd64
-                    chmod +x pr-impact-analyzer-linux-amd64
-                    ./pr-impact-analyzer-linux-amd64 . --diff ${GIT_COMMIT} --provider openai --api-key ${OPENAI_API_KEY}
+                    wget https://github.com/YOUR-ORG/blast-radius/releases/latest/download/blast-radius-linux-amd64
+                    chmod +x blast-radius-linux-amd64
+                    ./blast-radius-linux-amd64 . --diff ${GIT_COMMIT} --provider openai --api-key ${OPENAI_API_KEY}
                 '''
             }
         }
@@ -112,9 +112,9 @@ steps:
   inputs:
     targetType: 'inline'
     script: |
-      wget https://github.com/YOUR-ORG/pr-impact-analyzer/releases/latest/download/pr-impact-analyzer-linux-amd64
-      chmod +x pr-impact-analyzer-linux-amd64
-      ./pr-impact-analyzer-linux-amd64 . --diff $(Build.SourceVersion) --provider openai --api-key $(OPENAI_API_KEY)
+      wget https://github.com/YOUR-ORG/blast-radius/releases/latest/download/blast-radius-linux-amd64
+      chmod +x blast-radius-linux-amd64
+      ./blast-radius-linux-amd64 . --diff $(Build.SourceVersion) --provider openai --api-key $(OPENAI_API_KEY)
   env:
     OPENAI_API_KEY: $(OPENAI_API_KEY)
 ```

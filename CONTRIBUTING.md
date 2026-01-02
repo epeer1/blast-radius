@@ -1,4 +1,4 @@
-# Contributing to PR Impact Analyzer
+# Contributing to Blast Radius
 
 Thank you for your interest in contributing!
 
@@ -6,8 +6,8 @@ Thank you for your interest in contributing!
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/YOUR-ORG/pr-impact-analyzer
-   cd pr-impact-analyzer
+   git clone https://github.com/YOUR-ORG/blast-radius
+   cd blast-radius
    ```
 
 2. **Install dependencies:**
@@ -17,7 +17,7 @@ Thank you for your interest in contributing!
 
 3. **Build:**
    ```bash
-   go build -o pr-impact-analyzer cmd/cli/main.go
+   go build -o blast-radius cmd/cli/main.go
    ```
 
 4. **Run tests:**
@@ -28,7 +28,7 @@ Thank you for your interest in contributing!
 ## Project Structure
 
 ```
-pr-impact-analyzer/
+blast-radius/
 ├── cmd/cli/           # CLI entry point
 ├── internal/
 │   ├── context/       # Project context detection & call flow analysis

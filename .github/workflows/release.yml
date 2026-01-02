@@ -21,23 +21,23 @@ jobs:
       - name: Build binaries
         run: |
           # Linux
-          GOOS=linux GOARCH=amd64 go build -o pr-impact-analyzer-linux-amd64 cmd/cli/main.go
+          GOOS=linux GOARCH=amd64 go build -o blast-radius-linux-amd64 cmd/cli/main.go
           
           # macOS
-          GOOS=darwin GOARCH=amd64 go build -o pr-impact-analyzer-darwin-amd64 cmd/cli/main.go
-          GOOS=darwin GOARCH=arm64 go build -o pr-impact-analyzer-darwin-arm64 cmd/cli/main.go
+          GOOS=darwin GOARCH=amd64 go build -o blast-radius-darwin-amd64 cmd/cli/main.go
+          GOOS=darwin GOARCH=arm64 go build -o blast-radius-darwin-arm64 cmd/cli/main.go
           
           # Windows
-          GOOS=windows GOARCH=amd64 go build -o pr-impact-analyzer-windows-amd64.exe cmd/cli/main.go
+          GOOS=windows GOARCH=amd64 go build -o blast-radius-windows-amd64.exe cmd/cli/main.go
 
       - name: Create Release
         uses: softprops/action-gh-release@v1
         with:
           files: |
-            pr-impact-analyzer-linux-amd64
-            pr-impact-analyzer-darwin-amd64
-            pr-impact-analyzer-darwin-arm64
-            pr-impact-analyzer-windows-amd64.exe
+            blast-radius-linux-amd64
+            blast-radius-darwin-amd64
+            blast-radius-darwin-arm64
+            blast-radius-windows-amd64.exe
             README.md
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

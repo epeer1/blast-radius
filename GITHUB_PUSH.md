@@ -3,7 +3,7 @@
 ## Step 1: Create GitHub Repository
 
 1. Go to https://github.com/new
-2. Repository name: `pr-impact-analyzer`
+2. Repository name: `blast-radius`
 3. Description: `AI-powered Pull Request impact analysis tool with multi-provider LLM support`
 4. **Public** (for open source) or **Private** (for clients only)
 5. **DO NOT** initialize with README (we already have one)
@@ -12,10 +12,10 @@
 ## Step 2: Push to GitHub
 
 ```bash
-cd c:/Repos/pr-impact-analyzer
+cd c:/Repos/blast-radius
 
 # Commit all files
-git commit -m "Initial release: AI-powered PR impact analyzer v1.0.0
+git commit -m "Initial release: AI-powered Blast Radius v1.0.0
 
 Features:
 - Multi-provider LLM support (OpenAI, Anthropic, Gemini, Ollama)
@@ -25,7 +25,7 @@ Features:
 - CI/CD integration examples"
 
 # Add remote (replace YOUR-USERNAME)
-git remote add origin https://github.com/YOUR-USERNAME/pr-impact-analyzer.git
+git remote add origin https://github.com/YOUR-USERNAME/blast-radius.git
 
 # Push to GitHub
 git branch -M main
@@ -97,15 +97,15 @@ Get-ChildItem -Recurse -Filter *.md | ForEach-Object {
 2. Verify binaries are in Releases
 3. Test download and run:
    ```bash
-   wget https://github.com/YOUR-USERNAME/pr-impact-analyzer/releases/download/v1.0.0/pr-impact-analyzer-linux-amd64
-   chmod +x pr-impact-analyzer-linux-amd64
-   ./pr-impact-analyzer-linux-amd64 --help
+   wget https://github.com/YOUR-USERNAME/blast-radius/releases/download/v1.0.0/blast-radius-linux-amd64
+   chmod +x blast-radius-linux-amd64
+   ./blast-radius-linux-amd64 --help
    ```
 
 ## Repository Structure
 
 ```
-pr-impact-analyzer/
+blast-radius/
 ├── .github/
 │   └── workflows/
 │       ├── release.yml      # Auto-build binaries on tag
