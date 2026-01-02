@@ -6,230 +6,154 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
-	"pr-impact-analyzer/internal/graph"
+	"pr-impact-analyzer/internal/context"
+	"pr-impact-analyzer/internal/llm"
 	"pr-impact-analyzer/internal/report"
-	"pr-impact-analyzer/internal/scanner"
 	"regexp"
 	"strconv"
 	"strings"
-	"text/tabwriter"
 
 	"github.com/spf13/cobra"
 )
 
-func shorten(s string) string {
-	parts := strings.Split(s, string(os.PathSeparator))
-	if len(parts) > 2 {
-		return "..." + parts[len(parts)-1]
-	}
-	return s
-}
-
 var rootCmd = &cobra.Command{
 	Use:   "pr-impact-analyzer",
-	Short: "Analyze Pull Requests for infrastructure and service impact",
-	Long:  `A decision-support tool that analyzes changes to detect impact on services, APIs, and infrastructure.`,
+	Short: "Analyze Pull Requests using AI",
+	Long:  `A decision-support tool that uses LLMs (OpenAI, Anthropic, or Ollama) to analyze code changes for impact and risk.`,
 	Run: func(cmd *cobra.Command, args []string) {
-		fmt.Println("Analysis starting...")
-
-		g := graph.NewGraph()
-		goScanner := scanner.NewGoScanner()
-
 		rootDir := "."
 		if len(args) > 0 {
 			rootDir = args[0]
 		}
 
-		err := filepath.Walk(rootDir, func(path string, info os.FileInfo, err error) error {
-			if err != nil {
-				return err
-			}
-			if info.IsDir() {
-				// Skip hidden dirs (like .git)
-				if strings.HasPrefix(info.Name(), ".") && info.Name() != "." {
-					return filepath.SkipDir
-				}
-				return nil
-			}
+		diffHash, _ := cmd.Flags().GetString("diff")
 
-			if goScanner.Supports(filepath.Ext(path)) {
-				content, err := os.ReadFile(path)
-				if err != nil {
-					return err
-				}
-				fmt.Printf("Scanning %s...\n", path)
-				if err := goScanner.Scan(path, content, g); err != nil {
-					fmt.Printf("Error scanning %s: %v\n", path, err)
-				}
-			}
-			return nil
-		})
+		provider, _ := cmd.Flags().GetString("provider")
+		model, _ := cmd.Flags().GetString("model")
 
-		if err != nil {
-			fmt.Printf("Walk error: %v\n", err)
+		apiKey, _ := cmd.Flags().GetString("api-key")
+		// Backwards compatibility
+		if apiKey == "" {
+			apiKey, _ = cmd.Flags().GetString("openai-key")
+		}
+
+		apiBase, _ := cmd.Flags().GetString("api-url") // Generic name
+		if apiBase == "" {
+			apiBase, _ = cmd.Flags().GetString("openai-base") // Backwards compat
+		}
+
+		// 1. Mandatory Key Check
+		if apiKey == "" && provider != "ollama" { // Ollama might be local/no-auth
+			fmt.Println("❌ Error: --api-key is required (except for local ollama).")
+			fmt.Println("   You can use --api-key $OPENAI_KEY or --api-key $ANTHROPIC_KEY")
 			os.Exit(1)
 		}
 
-		// ---------------------------------------------------------
-		// REAL AGENTIC ANALYSIS (Line-Level Precision)
-		// ---------------------------------------------------------
-		fmt.Printf("\n%s\n", strings.Repeat("=", 70))
-		fmt.Printf(" 🛡️  PR IMPACT ANALYSIS: SURGICAL (Line-Level)\n")
-		fmt.Printf("%s\n", strings.Repeat("=", 70))
-
-		var changedLines map[string][]int
-		diffHash, _ := cmd.Flags().GetString("diff")
-
-		if diffHash != "" {
-			fmt.Printf("🔍  Fetching Diff for Commit: %s\n", diffHash)
-			var err error
-			changedLines, err = getChangedLinesFromGit(rootDir, diffHash)
-			if err != nil {
-				fmt.Printf("❌ Error parsing git diff: %v\n", err)
-				return
-			}
-		} else {
-			// Fallback Simulation
-			fmt.Println("⚠️  No --diff provided. Using SIMULATION mode.")
-			changedLines = map[string][]int{
-				"external-repos\\hugo\\main.go":                        {33},
-				"external-repos\\hugo\\cache\\dynacache\\dynacache.go": {337},
-			}
+		fmt.Printf("\n%s\n", strings.Repeat("=", 60))
+		fmt.Printf("🧠  AI IMPACT AGENT\n")
+		fmt.Printf("    Provider: %s\n", provider)
+		if model != "" {
+			fmt.Printf("    Model:    %s\n", model)
 		}
-
-		fmt.Printf("\n📝  **MODIFIED LINES (Diff)**:\n")
-
-		// 2. MAP LINES TO NODES (Surgical Locator)
-		var startNodes []string
-
-		for file, lines := range changedLines {
-			for _, line := range lines {
-				// Find the function that "owns" this line
-				// Logic: Find node in this file with strict: Node.Line <= line
-				// Pick the one closest to the line (Max Node.Line)
-				var bestNode *graph.Node
-
-				for _, n := range g.Nodes {
-					// Normalize path check (Git returns forward slashes, Windows uses backslashes)
-					// We iterate all nodes to find matches. In prod, use a file index.
-
-					// Basic normalize: allow partial match
-					nodeFile := filepath.ToSlash(n.File)
-					diffFile := filepath.ToSlash(file)
-
-					if strings.Contains(strings.ToLower(nodeFile), strings.ToLower(diffFile)) {
-						if n.Line <= line {
-							if bestNode == nil || n.Line > bestNode.Line {
-								bestNode = n
-							}
-						}
-					}
-				}
-
-				if bestNode != nil {
-					fmt.Printf("   - %s:%d  \t-> belongs to `%s`\n", file, line, bestNode.Name)
-					startNodes = append(startNodes, bestNode.ID)
-				} else {
-					fmt.Printf("   - %s:%d  \t-> (No function found, likely global/import)\n", file, line)
-				}
-			}
-		}
-
-		fmt.Printf("\n🔗  **BLAST RADIUS (Dependencies from Specific Changes)**:\n")
-
-		// Setup Tabwriter
-		w := tabwriter.NewWriter(os.Stdout, 0, 0, 3, ' ', 0)
-		fmt.Fprintln(w, "MODIFIED FUNCTION\tRELATION\tDOWNSTREAM IMPACT\tSEVERITY")
-		fmt.Fprintln(w, "-----------------\t--------\t-----------------\t--------")
-
-		riskCount := 0
-		var changedNodeID string
-		var topRiskLevel string
-
-		// 3. TRAVERSE FROM SURGICAL START NODES
-		for _, startID := range startNodes {
-			for _, e := range g.Edges {
-				if e.SourceID != startID {
-					continue
-				}
-
-				t := e.TargetID
-				risk := "LOW"
-
-				// HEURISTIC RULES on the TARGET
-				if strings.Contains(t, "sql.") || strings.Contains(t, "db.") {
-					risk = "HIGH 🔴"
-				} else if strings.Contains(t, "http.") || strings.Contains(t, "net.") {
-					risk = "MEDIUM 🟡"
-				} else if strings.Contains(t, "os.") || strings.Contains(t, "io.") {
-					risk = "MEDIUM 🟡"
-				} else if strings.Contains(t, "panic") || strings.Contains(t, "unsafe") {
-					if strings.Contains(e.SourceID, "_test.go") {
-						risk = "LOW"
-					} else if strings.Contains(t, "invariant") {
-						risk = "LOW"
-					} else {
-						risk = "CRITICAL 🚨"
-					}
-				}
-
-				if risk != "LOW" {
-					dispSource := shorten(startID)
-					dispTarget := strings.Replace(t, "UNKNOWN:", "", 1)
-
-					fmt.Fprintf(w, "%s\t-->\t%s\t%s\n", dispSource, dispTarget, risk)
-					riskCount++
-
-					if changedNodeID == "" || strings.Contains(risk, "CRITICAL") {
-						changedNodeID = startID
-						topRiskLevel = risk
-					}
-					if riskCount >= 10 {
-						break
-					}
-				}
-			}
-			if riskCount >= 10 {
-				break
-			}
-		}
-
-		if riskCount == 0 {
-			fmt.Fprintln(w, "No downstream risks triggered by these specific lines.")
-		}
-		w.Flush()
-
-		fmt.Printf("\n%s\n", strings.Repeat("-", 60))
-		fmt.Printf("📊  **GENERATED SUMMARY (Rule-Based)**:\n") // Renamed for honesty
-		if riskCount > 0 {
-			fmt.Printf("   \"Analysis detected %d risky dependencies.\n", riskCount)
-			if changedNodeID != "" {
-				fmt.Printf("    Primary concern is %s which triggers a %s risk.\n", shorten(changedNodeID), strings.TrimSpace(topRiskLevel))
-				fmt.Printf("    See impact_report.html for the full blast radius.\"\n")
-			}
-		} else {
-			fmt.Printf("   \"No obvious infrastructure or stability risks detected.\n")
-			fmt.Printf("    Change appears safe based on heuristic rules.\"\n")
-		}
+		fmt.Printf("    Commit:   %s\n", diffHash)
 		fmt.Printf("%s\n", strings.Repeat("=", 60))
 
-		fmt.Println("\nGenerating Visual Artifacts...")
-		if err := report.GenerateJSON(g, "impact_report.json"); err != nil {
-			fmt.Printf("Error generating metrics: %v\n", err)
+		// 2. Get Changed Lines (File list)
+		// We still use this helper to know WHICH files to read
+		changedLines, err := getChangedLinesFromGit(rootDir, diffHash)
+		if err != nil {
+			fmt.Printf("Error getting diff: %v\n", err)
+			return
 		}
 
-		// Pass specific "Changed Node" ID to the HTML generator for highlighting
-		if err := report.GenerateHTML(g, "impact_report.html", changedNodeID); err != nil {
-			fmt.Printf("Error generating artifact: %v\n", err)
-		} else {
-			fmt.Printf("✅ Risk Visualization: impact_report.html\n")
+		if len(changedLines) == 0 {
+			fmt.Println("No changes detected in the specified commit range.")
+			return
 		}
+
+		// 3. Extract Project Context
+		fmt.Println("📋  Analyzing Project Context...")
+		projectContext := context.ExtractProjectContext(rootDir)
+
+		// 4. Extract Smart Context (call flow)
+		fmt.Println("📂  Extracting Call Flow Context...")
+		flowContexts, err := context.ExtractFlowContext(rootDir, changedLines)
+		if err != nil {
+			fmt.Printf("⚠️  Could not extract flow context: %v\n", err)
+			fmt.Println("   Falling back to simple diff analysis...")
+		}
+
+		// Format the flow context for AI
+		smartContext := context.FormatFlowContext(flowContexts)
+
+		// Debug output if requested
+		debug, _ := cmd.Flags().GetBool("debug")
+		if debug {
+			fmt.Println("\n" + strings.Repeat("=", 60))
+			fmt.Println("🐛 DEBUG: Context being sent to AI")
+			fmt.Println(strings.Repeat("=", 60))
+			fmt.Printf("Flow contexts found: %d\n", len(flowContexts))
+			for i, fc := range flowContexts {
+				fmt.Printf("\nFlow %d: %s\n", i+1, fc.ChangedFunction.Name)
+				fmt.Printf("  File: %s:%d\n", fc.ChangedFunction.File, fc.ChangedFunction.StartLine)
+				fmt.Printf("  Callers: %d\n", len(fc.Callers))
+				for _, c := range fc.Callers {
+					fmt.Printf("    - %s (%s:%d)\n", c.Name, c.File, c.StartLine)
+				}
+				fmt.Printf("  Callees: %d\n", len(fc.Callees))
+				for _, c := range fc.Callees {
+					fmt.Printf("    - %s (%s:%d)\n", c.Name, c.File, c.StartLine)
+				}
+			}
+			fmt.Println("\n" + strings.Repeat("-", 60))
+			fmt.Println("FULL CONTEXT BEING SENT:")
+			fmt.Println(strings.Repeat("-", 60))
+			fmt.Println(smartContext)
+			fmt.Println(strings.Repeat("=", 60) + "\n")
+		}
+
+		// 4. Get Raw Diff String (for the LLM)
+		diffCmd := exec.Command("git", "diff", "-U0", diffHash+"~1", diffHash)
+		diffCmd.Dir = rootDir
+		diffBytes, _ := diffCmd.Output()
+		diffStr := string(diffBytes)
+
+		// 5. Call LLM with smart context
+		fmt.Println("📡  Sending to AI Analysis Engine...")
+
+		client, err := llm.NewClient(provider, apiKey, model, apiBase)
+		if err != nil {
+			fmt.Printf("❌ Configuration Error: %v\n", err)
+			os.Exit(1)
+		}
+
+		// Create a simple map for the chunking function
+		contextMap := map[string]string{
+			"flow_context": smartContext,
+		}
+
+		// Use chunked analysis
+		analysis, err := llm.AnalyzeInChunks(client, diffStr, contextMap, projectContext, 40000)
+
+		if err != nil {
+			fmt.Printf("\n❌ FATAL: AI Analysis Failed: %v\n", err)
+			os.Exit(1)
+		}
+
+		// 6. Print Result
+		fmt.Printf("\n%s\n", strings.Repeat("=", 60))
+		fmt.Println(report.FormatAIResponse(analysis))
+		fmt.Printf("%s\n", strings.Repeat("=", 60))
 	},
 }
 
 func getChangedLinesFromGit(rootDir, commitHash string) (map[string][]int, error) {
+	// If no hash provided, return empty
+	if commitHash == "" {
+		return nil, fmt.Errorf("no commit hash provided")
+	}
+
 	// 1. Run git diff
-	// -U0 = Zero context (we only want changed lines)
 	cmd := exec.Command("git", "diff", "-U0", commitHash+"~1", commitHash)
 	cmd.Dir = rootDir
 	output, err := cmd.Output()
@@ -241,9 +165,6 @@ func getChangedLinesFromGit(rootDir, commitHash string) (map[string][]int, error
 	scanner := bufio.NewScanner(strings.NewReader(string(output)))
 
 	var currentFile string
-
-	// Regex for hunk header: @@ -10,0 +35,2 @@
-	// We capture the "New Start Line" (+35)
 	hunkRegex := regexp.MustCompile(`@@ -\d+(?:,\d+)? \+(\d+)(?:,\d+)? @@`)
 
 	for scanner.Scan() {
@@ -255,7 +176,6 @@ func getChangedLinesFromGit(rootDir, commitHash string) (map[string][]int, error
 
 		if strings.HasPrefix(line, "+++ b/") {
 			currentFile = strings.TrimPrefix(line, "+++ b/")
-			// Fix path separators for Windows if needed, though Git usually outputs forward slash
 			currentFile = filepath.FromSlash(currentFile)
 			continue
 		}
@@ -264,8 +184,6 @@ func getChangedLinesFromGit(rootDir, commitHash string) (map[string][]int, error
 			matches := hunkRegex.FindStringSubmatch(line)
 			if len(matches) > 1 {
 				startLine, _ := strconv.Atoi(matches[1])
-				// For MVP, we just take the Start Line.
-				// In reality, we should add range (StartLine to StartLine+Len)
 				changes[currentFile] = append(changes[currentFile], startLine)
 			}
 		}
@@ -275,7 +193,22 @@ func getChangedLinesFromGit(rootDir, commitHash string) (map[string][]int, error
 }
 
 func init() {
-	rootCmd.Flags().String("diff", "", "Commit hash to analyze (simulates PR)")
+	rootCmd.Flags().String("diff", "", "Commit hash to analyze")
+
+	// Identity
+	rootCmd.Flags().String("provider", "openai", "AI Provider (openai, anthropic, gemini, ollama)")
+	rootCmd.Flags().String("model", "", "Override Model Name (e.g. claude-3-5-sonnet, gpt-4o)")
+
+	// Auth
+	rootCmd.Flags().String("api-key", "", "API Key for the provider")
+	rootCmd.Flags().String("api-url", "", "Custom API URL (e.g. localhost:11434)")
+
+	// Legacy
+	rootCmd.Flags().String("openai-key", "", "(Deprecated) Use --api-key")
+	rootCmd.Flags().String("openai-base", "", "(Deprecated) Use --api-url")
+
+	// Debug
+	rootCmd.Flags().Bool("debug", false, "Print debug information (context sent to AI)")
 }
 
 func main() {

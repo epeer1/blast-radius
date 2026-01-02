@@ -1,5 +1,15 @@
 {
   "nodes": {
+    "UNKNOWN:http.client": {
+      "id": "UNKNOWN:http.client",
+      "name": "http.client",
+      "type": "SERVICE"
+    },
+    "UNKNOWN:throw": {
+      "id": "UNKNOWN:throw",
+      "name": "throw",
+      "type": "SERVICE"
+    },
     "external-repos\\hugo\\bufferpool\\bufpool.go:GetBuffer": {
       "id": "external-repos\\hugo\\bufferpool\\bufpool.go:GetBuffer",
       "name": "GetBuffer",
@@ -9170,6 +9180,13 @@
       "file": "external-repos\\hugo\\create\\skeletons\\skeletons.go",
       "line": 164
     },
+    "external-repos\\hugo\\create\\skeletons\\theme\\assets\\js\\main.js:global": {
+      "id": "external-repos\\hugo\\create\\skeletons\\theme\\assets\\js\\main.js:global",
+      "name": "global",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\create\\skeletons\\theme\\assets\\js\\main.js",
+      "line": 1
+    },
     "external-repos\\hugo\\deploy\\cloudfront.go:InvalidateCloudFront": {
       "id": "external-repos\\hugo\\deploy\\cloudfront.go:InvalidateCloudFront",
       "name": "InvalidateCloudFront",
@@ -9624,6 +9641,209 @@
       "type": "FUNCTION",
       "file": "external-repos\\hugo\\deps\\deps_test.go",
       "line": 23
+    },
+    "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\data\\explorer.js:explorer": {
+      "id": "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\data\\explorer.js:explorer",
+      "name": "explorer",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\data\\explorer.js",
+      "line": 4
+    },
+    "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\data\\explorer.js:global": {
+      "id": "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\data\\explorer.js:global",
+      "name": "global",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\data\\explorer.js",
+      "line": 1
+    },
+    "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\data\\index.js:global": {
+      "id": "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\data\\index.js:global",
+      "name": "global",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\data\\index.js",
+      "line": 1
+    },
+    "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\data\\navbar.js:navbar": {
+      "id": "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\data\\navbar.js:navbar",
+      "name": "navbar",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\data\\navbar.js",
+      "line": 1
+    },
+    "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\data\\search.js:applyHelperFuncs": {
+      "id": "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\data\\search.js:applyHelperFuncs",
+      "name": "applyHelperFuncs",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\data\\search.js",
+      "line": 13
+    },
+    "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\data\\search.js:global": {
+      "id": "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\data\\search.js:global",
+      "name": "global",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\data\\search.js",
+      "line": 1
+    },
+    "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\data\\search.js:groupByLvl0": {
+      "id": "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\data\\search.js:groupByLvl0",
+      "name": "groupByLvl0",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\data\\search.js",
+      "line": 5
+    },
+    "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\data\\search.js:search": {
+      "id": "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\data\\search.js:search",
+      "name": "search",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\data\\search.js",
+      "line": 37
+    },
+    "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\data\\toc.js:global": {
+      "id": "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\data\\toc.js:global",
+      "name": "global",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\data\\toc.js",
+      "line": 1
+    },
+    "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\data\\toc.js:handleIntersect": {
+      "id": "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\data\\toc.js:handleIntersect",
+      "name": "handleIntersect",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\data\\toc.js",
+      "line": 28
+    },
+    "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\data\\toc.js:toc": {
+      "id": "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\data\\toc.js:toc",
+      "name": "toc",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\data\\toc.js",
+      "line": 3
+    },
+    "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\magics\\helpers.js:global": {
+      "id": "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\magics\\helpers.js:global",
+      "name": "global",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\magics\\helpers.js",
+      "line": 1
+    },
+    "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\magics\\helpers.js:registerMagics": {
+      "id": "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\magics\\helpers.js:registerMagics",
+      "name": "registerMagics",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\magics\\helpers.js",
+      "line": 3
+    },
+    "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\magics\\index.js:global": {
+      "id": "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\magics\\index.js:global",
+      "name": "global",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\magics\\index.js",
+      "line": 1
+    },
+    "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\stores\\index.js:global": {
+      "id": "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\stores\\index.js:global",
+      "name": "global",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\stores\\index.js",
+      "line": 1
+    },
+    "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\stores\\nav.js:global": {
+      "id": "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\stores\\nav.js:global",
+      "name": "global",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\stores\\nav.js",
+      "line": 1
+    },
+    "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\stores\\nav.js:initColorScheme": {
+      "id": "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\stores\\nav.js:initColorScheme",
+      "name": "initColorScheme",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\stores\\nav.js",
+      "line": 76
+    },
+    "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\stores\\nav.js:isDark": {
+      "id": "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\stores\\nav.js:isDark",
+      "name": "isDark",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\stores\\nav.js",
+      "line": 68
+    },
+    "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\stores\\nav.js:isMediaDark": {
+      "id": "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\stores\\nav.js:isMediaDark",
+      "name": "isMediaDark",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\stores\\nav.js",
+      "line": 64
+    },
+    "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\stores\\nav.js:navStore": {
+      "id": "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\stores\\nav.js:navStore",
+      "name": "navStore",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\stores\\nav.js",
+      "line": 11
+    },
+    "external-repos\\hugo\\docs\\assets\\js\\head-early.js:global": {
+      "id": "external-repos\\hugo\\docs\\assets\\js\\head-early.js:global",
+      "name": "global",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\docs\\assets\\js\\head-early.js",
+      "line": 1
+    },
+    "external-repos\\hugo\\docs\\assets\\js\\head-early.js:to": {
+      "id": "external-repos\\hugo\\docs\\assets\\js\\head-early.js:to",
+      "name": "to",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\docs\\assets\\js\\head-early.js",
+      "line": 11
+    },
+    "external-repos\\hugo\\docs\\assets\\js\\helpers\\bridgeTurboAndAlpine.js:bridgeTurboAndAlpine": {
+      "id": "external-repos\\hugo\\docs\\assets\\js\\helpers\\bridgeTurboAndAlpine.js:bridgeTurboAndAlpine",
+      "name": "bridgeTurboAndAlpine",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\docs\\assets\\js\\helpers\\bridgeTurboAndAlpine.js",
+      "line": 1
+    },
+    "external-repos\\hugo\\docs\\assets\\js\\helpers\\helpers.js:scrollToActive": {
+      "id": "external-repos\\hugo\\docs\\assets\\js\\helpers\\helpers.js:scrollToActive",
+      "name": "scrollToActive",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\docs\\assets\\js\\helpers\\helpers.js",
+      "line": 1
+    },
+    "external-repos\\hugo\\docs\\assets\\js\\helpers\\index.js:global": {
+      "id": "external-repos\\hugo\\docs\\assets\\js\\helpers\\index.js:global",
+      "name": "global",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\docs\\assets\\js\\helpers\\index.js",
+      "line": 1
+    },
+    "external-repos\\hugo\\docs\\assets\\js\\helpers\\lrucache.js:LRUCache": {
+      "id": "external-repos\\hugo\\docs\\assets\\js\\helpers\\lrucache.js:LRUCache",
+      "name": "LRUCache",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\docs\\assets\\js\\helpers\\lrucache.js",
+      "line": 2
+    },
+    "external-repos\\hugo\\docs\\assets\\js\\helpers\\lrucache.js:global": {
+      "id": "external-repos\\hugo\\docs\\assets\\js\\helpers\\lrucache.js:global",
+      "name": "global",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\docs\\assets\\js\\helpers\\lrucache.js",
+      "line": 1
+    },
+    "external-repos\\hugo\\docs\\assets\\js\\main.js:global": {
+      "id": "external-repos\\hugo\\docs\\assets\\js\\main.js:global",
+      "name": "global",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\docs\\assets\\js\\main.js",
+      "line": 1
+    },
+    "external-repos\\hugo\\docs\\assets\\js\\turbo.js:global": {
+      "id": "external-repos\\hugo\\docs\\assets\\js\\turbo.js:global",
+      "name": "global",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\docs\\assets\\js\\turbo.js",
+      "line": 1
     },
     "external-repos\\hugo\\docshelper\\docs.go:AddDocProviderFunc": {
       "id": "external-repos\\hugo\\docshelper\\docs.go:AddDocProviderFunc",
@@ -23877,6 +24097,62 @@
       "file": "external-repos\\hugo\\internal\\warpc\\genjs\\main.go",
       "line": 32
     },
+    "external-repos\\hugo\\internal\\warpc\\js\\common.js:global": {
+      "id": "external-repos\\hugo\\internal\\warpc\\js\\common.js:global",
+      "name": "global",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\internal\\warpc\\js\\common.js",
+      "line": 1
+    },
+    "external-repos\\hugo\\internal\\warpc\\js\\common.js:readInput": {
+      "id": "external-repos\\hugo\\internal\\warpc\\js\\common.js:readInput",
+      "name": "readInput",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\internal\\warpc\\js\\common.js",
+      "line": 2
+    },
+    "external-repos\\hugo\\internal\\warpc\\js\\common.js:writeOutput": {
+      "id": "external-repos\\hugo\\internal\\warpc\\js\\common.js:writeOutput",
+      "name": "writeOutput",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\internal\\warpc\\js\\common.js",
+      "line": 77
+    },
+    "external-repos\\hugo\\internal\\warpc\\js\\greet.bundle.js:w": {
+      "id": "external-repos\\hugo\\internal\\warpc\\js\\greet.bundle.js:w",
+      "name": "w",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\internal\\warpc\\js\\greet.bundle.js",
+      "line": 1
+    },
+    "external-repos\\hugo\\internal\\warpc\\js\\greet.js:global": {
+      "id": "external-repos\\hugo\\internal\\warpc\\js\\greet.js:global",
+      "name": "global",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\internal\\warpc\\js\\greet.js",
+      "line": 1
+    },
+    "external-repos\\hugo\\internal\\warpc\\js\\renderkatex.bundle.js:Da": {
+      "id": "external-repos\\hugo\\internal\\warpc\\js\\renderkatex.bundle.js:Da",
+      "name": "Da",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\internal\\warpc\\js\\renderkatex.bundle.js",
+      "line": 2
+    },
+    "external-repos\\hugo\\internal\\warpc\\js\\renderkatex.bundle.js:Wt": {
+      "id": "external-repos\\hugo\\internal\\warpc\\js\\renderkatex.bundle.js:Wt",
+      "name": "Wt",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\internal\\warpc\\js\\renderkatex.bundle.js",
+      "line": 1
+    },
+    "external-repos\\hugo\\internal\\warpc\\js\\renderkatex.js:global": {
+      "id": "external-repos\\hugo\\internal\\warpc\\js\\renderkatex.js:global",
+      "name": "global",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\internal\\warpc\\js\\renderkatex.js",
+      "line": 1
+    },
     "external-repos\\hugo\\internal\\warpc\\warpc.go:AllDispatchers": {
       "id": "external-repos\\hugo\\internal\\warpc\\warpc.go:AllDispatchers",
       "name": "AllDispatchers",
@@ -24668,6 +24944,20 @@
       "file": "external-repos\\hugo\\livereload\\connection.go",
       "line": 58
     },
+    "external-repos\\hugo\\livereload\\gen\\livereload-hugo-plugin.js:HugoReload": {
+      "id": "external-repos\\hugo\\livereload\\gen\\livereload-hugo-plugin.js:HugoReload",
+      "name": "HugoReload",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\gen\\livereload-hugo-plugin.js",
+      "line": 5
+    },
+    "external-repos\\hugo\\livereload\\gen\\livereload-hugo-plugin.js:global": {
+      "id": "external-repos\\hugo\\livereload\\gen\\livereload-hugo-plugin.js:global",
+      "name": "global",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\gen\\livereload-hugo-plugin.js",
+      "line": 1
+    },
     "external-repos\\hugo\\livereload\\gen\\main.go:main": {
       "id": "external-repos\\hugo\\livereload\\gen\\main.go:main",
       "name": "main",
@@ -24744,6 +25034,832 @@
       "type": "FUNCTION",
       "file": "external-repos\\hugo\\livereload\\livereload.go",
       "line": 130
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:Connector": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:Connector",
+      "name": "Connector",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2269
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:LessPlugin": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:LessPlugin",
+      "name": "LessPlugin",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2489
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:LiveReload": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:LiveReload",
+      "name": "LiveReload",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2581
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:Number": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:Number",
+      "name": "Number",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 1457
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:Options": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:Options",
+      "name": "Options",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2838
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:Parser": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:Parser",
+      "name": "Parser",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2984
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:ProtocolError": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:ProtocolError",
+      "name": "ProtocolError",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2978
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:RegExp": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:RegExp",
+      "name": "RegExp",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 1535
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:Reloader": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:Reloader",
+      "name": "Reloader",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 3244
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:Symbol": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:Symbol",
+      "name": "Symbol",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2037
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:Timer": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:Timer",
+      "name": "Timer",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 3756
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:_arrayLikeToArray": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:_arrayLikeToArray",
+      "name": "_arrayLikeToArray",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2563
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:_arrayWithHoles": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:_arrayWithHoles",
+      "name": "_arrayWithHoles",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2830
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:_classCallCheck": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:_classCallCheck",
+      "name": "_classCallCheck",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2258
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:_closeOnError": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:_closeOnError",
+      "name": "_closeOnError",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2386
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:_createClass": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:_createClass",
+      "name": "_createClass",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2260
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:_createForOfIteratorHelper": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:_createForOfIteratorHelper",
+      "name": "_createForOfIteratorHelper",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2561
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:_defineProperties": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:_defineProperties",
+      "name": "_defineProperties",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2259
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:_defineProperty": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:_defineProperty",
+      "name": "_defineProperty",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 3090
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:_isSocketConnected": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:_isSocketConnected",
+      "name": "_isSocketConnected",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2316
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:_iterableToArrayLimit": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:_iterableToArrayLimit",
+      "name": "_iterableToArrayLimit",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2829
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:_nonIterableRest": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:_nonIterableRest",
+      "name": "_nonIterableRest",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2826
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:_objectSpread": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:_objectSpread",
+      "name": "_objectSpread",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 3089
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:_onclose": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:_onclose",
+      "name": "_onclose",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2417
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:_onerror": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:_onerror",
+      "name": "_onerror",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2424
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:_onmessage": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:_onmessage",
+      "name": "_onmessage",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2427
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:_onopen": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:_onopen",
+      "name": "_onopen",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2393
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:_parseMessage": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:_parseMessage",
+      "name": "_parseMessage",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 3045
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:_scheduleReconnection": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:_scheduleReconnection",
+      "name": "_scheduleReconnection",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2361
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:_sendCommand": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:_sendCommand",
+      "name": "_sendCommand",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2381
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:_slicedToArray": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:_slicedToArray",
+      "name": "_slicedToArray",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2825
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:_toPrimitive": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:_toPrimitive",
+      "name": "_toPrimitive",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2262
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:_toPropertyKey": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:_toPropertyKey",
+      "name": "_toPropertyKey",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2261
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:_typeof": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:_typeof",
+      "name": "_typeof",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2257
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:_unsupportedIterableToArray": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:_unsupportedIterableToArray",
+      "name": "_unsupportedIterableToArray",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2562
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:addPlugin": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:addPlugin",
+      "name": "addPlugin",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2729
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:analyze": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:analyze",
+      "name": "analyze",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2534
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:bind": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:bind",
+      "name": "bind",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2440
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:collectImportedStylesheets": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:collectImportedStylesheets",
+      "name": "collectImportedStylesheets",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 3495
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:connect": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:connect",
+      "name": "connect",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2321
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:connected": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:connected",
+      "name": "connected",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2283
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:connecting": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:connecting",
+      "name": "connecting",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2625
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:create": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:create",
+      "name": "create",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 732
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:defineProperties": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:defineProperties",
+      "name": "defineProperties",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 767
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:defineProperty": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:defineProperty",
+      "name": "defineProperty",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 750
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:disconnect": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:disconnect",
+      "name": "disconnect",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2349
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:disconnected": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:disconnected",
+      "name": "disconnected",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2647
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:entries": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:entries",
+      "name": "entries",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 565
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:error": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:error",
+      "name": "error",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2290
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:exec": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:exec",
+      "name": "exec",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 993
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:executeCallback": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:executeCallback",
+      "name": "executeCallback",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 3531
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:filter": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:filter",
+      "name": "filter",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 1288
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:fire": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:fire",
+      "name": "fire",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2454
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:from": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:from",
+      "name": "from",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 1306
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:generateCacheBustUrl": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:generateCacheBustUrl",
+      "name": "generateCacheBustUrl",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2747
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:generateUniqueString": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:generateUniqueString",
+      "name": "generateUniqueString",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 3670
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:get": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:get",
+      "name": "get",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2848
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:getOwnPropertyDescriptor": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:getOwnPropertyDescriptor",
+      "name": "getOwnPropertyDescriptor",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 786
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:getOwnPropertyDescriptors": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:getOwnPropertyDescriptors",
+      "name": "getOwnPropertyDescriptors",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2173
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:getOwnPropertyNames": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:getOwnPropertyNames",
+      "name": "getOwnPropertyNames",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 812
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:getOwnPropertySymbols": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:getOwnPropertySymbols",
+      "name": "getOwnPropertySymbols",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2024
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:getSubstitution": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:getSubstitution",
+      "name": "getSubstitution",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 1699
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:hasPlugin": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:hasPlugin",
+      "name": "hasPlugin",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2724
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:includes": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:includes",
+      "name": "includes",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 1877
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:isArray": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:isArray",
+      "name": "isArray",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 492
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:keyFor": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:keyFor",
+      "name": "keyFor",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2084
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:keys": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:keys",
+      "name": "keys",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 563
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:linkHref": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:linkHref",
+      "name": "linkHref",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 3564
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:log": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:log",
+      "name": "log",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2591
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:map": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:map",
+      "name": "map",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 1375
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:match": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:match",
+      "name": "match",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 1584
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:maybeCallNative": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:maybeCallNative",
+      "name": "maybeCallNative",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 381
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:message": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:message",
+      "name": "message",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2294
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:numberOfMatchingSegments": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:numberOfMatchingSegments",
+      "name": "numberOfMatchingSegments",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 3167
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:on": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:on",
+      "name": "on",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2681
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:ownKeys": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:ownKeys",
+      "name": "ownKeys",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 892
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:pathFromUrl": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:pathFromUrl",
+      "name": "pathFromUrl",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 3141
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:pathsMatch": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:pathsMatch",
+      "name": "pathsMatch",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 3229
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:performAlert": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:performAlert",
+      "name": "performAlert",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2709
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:performReload": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:performReload",
+      "name": "performReload",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2691
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:pickBestMatch": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:pickBestMatch",
+      "name": "pickBestMatch",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 3191
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:poll": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:poll",
+      "name": "poll",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 3550
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:process": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:process",
+      "name": "process",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2996
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:propertyIsEnumerable": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:propertyIsEnumerable",
+      "name": "propertyIsEnumerable",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2002
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:r": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:r",
+      "name": "r",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 1
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:reattachImportedRule": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:reattachImportedRule",
+      "name": "reattachImportedRule",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 3615
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:reattachStylesheetLink": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:reattachStylesheetLink",
+      "name": "reattachStylesheetLink",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 3570
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:reload": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:reload",
+      "name": "reload",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2496
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:reloadChromeExtension": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:reloadChromeExtension",
+      "name": "reloadChromeExtension",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 3339
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:reloadImages": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:reloadImages",
+      "name": "reloadImages",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 3344
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:reloadLess": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:reloadLess",
+      "name": "reloadLess",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2509
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:reloadPage": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:reloadPage",
+      "name": "reloadPage",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 3334
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:reloadStyleImages": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:reloadStyleImages",
+      "name": "reloadStyleImages",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 3401
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:reloadStylesheet": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:reloadStylesheet",
+      "name": "reloadStylesheet",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 3430
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:reloadStylesheetImages": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:reloadStylesheetImages",
+      "name": "reloadStylesheetImages",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 3373
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:replace": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:replace",
+      "name": "replace",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 1637
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:reset": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:reset",
+      "name": "reset",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2991
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:runPluginsByOrder": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:runPluginsByOrder",
+      "name": "runPluginsByOrder",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 3294
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:sendCommand": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:sendCommand",
+      "name": "sendCommand",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2373
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:set": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:set",
+      "name": "set",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2851
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:setPrototypeOf": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:setPrototypeOf",
+      "name": "setPrototypeOf",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 1041
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:shutDown": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:shutDown",
+      "name": "shutDown",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2714
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:slice": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:slice",
+      "name": "slice",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 1393
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:socketConnected": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:socketConnected",
+      "name": "socketConnected",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2626
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:split": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:split",
+      "name": "split",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 1809
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:splitUrl": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:splitUrl",
+      "name": "splitUrl",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 3106
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:start": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:start",
+      "name": "start",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 3770
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:stop": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:stop",
+      "name": "stop",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 3779
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:stringify": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:stringify",
+      "name": "stringify",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 2125
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:toString": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:toString",
+      "name": "toString",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 937
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:values": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:values",
+      "name": "values",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 564
+    },
+    "external-repos\\hugo\\livereload\\livereload.js:waitUntilCssLoads": {
+      "id": "external-repos\\hugo\\livereload\\livereload.js:waitUntilCssLoads",
+      "name": "waitUntilCssLoads",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.js",
+      "line": 3527
+    },
+    "external-repos\\hugo\\livereload\\livereload.min.js:e": {
+      "id": "external-repos\\hugo\\livereload\\livereload.min.js:e",
+      "name": "e",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.min.js",
+      "line": 1
+    },
+    "external-repos\\hugo\\livereload\\livereload.min.js:h": {
+      "id": "external-repos\\hugo\\livereload\\livereload.min.js:h",
+      "name": "h",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.min.js",
+      "line": 2
+    },
+    "external-repos\\hugo\\livereload\\livereload.min.js:n": {
+      "id": "external-repos\\hugo\\livereload\\livereload.min.js:n",
+      "name": "n",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.min.js",
+      "line": 3
+    },
+    "external-repos\\hugo\\livereload\\livereload.min.js:r": {
+      "id": "external-repos\\hugo\\livereload\\livereload.min.js:r",
+      "name": "r",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.min.js",
+      "line": 4
+    },
+    "external-repos\\hugo\\livereload\\livereload.min.js:s": {
+      "id": "external-repos\\hugo\\livereload\\livereload.min.js:s",
+      "name": "s",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.min.js",
+      "line": 5
+    },
+    "external-repos\\hugo\\livereload\\livereload.min.js:y": {
+      "id": "external-repos\\hugo\\livereload\\livereload.min.js:y",
+      "name": "y",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\livereload\\livereload.min.js",
+      "line": 7
     },
     "external-repos\\hugo\\magefile.go:Check": {
       "id": "external-repos\\hugo\\magefile.go:Check",
@@ -28104,6 +29220,20 @@
       "type": "FUNCTION",
       "file": "external-repos\\hugo\\media\\mediaType_test.go",
       "line": 187
+    },
+    "external-repos\\hugo\\media\\testdata\\fake.js:global": {
+      "id": "external-repos\\hugo\\media\\testdata\\fake.js:global",
+      "name": "global",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\media\\testdata\\fake.js",
+      "line": 1
+    },
+    "external-repos\\hugo\\media\\testdata\\resource.js:foo": {
+      "id": "external-repos\\hugo\\media\\testdata\\resource.js:foo",
+      "name": "foo",
+      "type": "FUNCTION",
+      "file": "external-repos\\hugo\\media\\testdata\\resource.js",
+      "line": 1
     },
     "external-repos\\hugo\\metrics\\metrics.go:NewProvider": {
       "id": "external-repos\\hugo\\metrics\\metrics.go:NewProvider",
@@ -98451,6 +99581,11 @@
       "type": "CALLS"
     },
     {
+      "source_id": "external-repos\\hugo\\docs\\assets\\js\\alpinejs\\data\\search.js:search",
+      "target_id": "UNKNOWN:http.client",
+      "type": "CALLS"
+    },
+    {
       "source_id": "external-repos\\hugo\\docshelper\\docs.go:AddDocProviderFunc",
       "target_id": "UNKNOWN:append",
       "type": "CALLS"
@@ -160366,6 +161501,41 @@
       "type": "CALLS"
     },
     {
+      "source_id": "external-repos\\hugo\\internal\\warpc\\js\\common.js:readInput",
+      "target_id": "UNKNOWN:throw",
+      "type": "CALLS"
+    },
+    {
+      "source_id": "external-repos\\hugo\\internal\\warpc\\js\\common.js:readInput",
+      "target_id": "UNKNOWN:throw",
+      "type": "CALLS"
+    },
+    {
+      "source_id": "external-repos\\hugo\\internal\\warpc\\js\\common.js:readInput",
+      "target_id": "UNKNOWN:throw",
+      "type": "CALLS"
+    },
+    {
+      "source_id": "external-repos\\hugo\\internal\\warpc\\js\\common.js:readInput",
+      "target_id": "UNKNOWN:throw",
+      "type": "CALLS"
+    },
+    {
+      "source_id": "external-repos\\hugo\\internal\\warpc\\js\\greet.bundle.js:w",
+      "target_id": "UNKNOWN:throw",
+      "type": "CALLS"
+    },
+    {
+      "source_id": "external-repos\\hugo\\internal\\warpc\\js\\renderkatex.bundle.js:Wt",
+      "target_id": "UNKNOWN:throw",
+      "type": "CALLS"
+    },
+    {
+      "source_id": "external-repos\\hugo\\internal\\warpc\\js\\renderkatex.bundle.js:Da",
+      "target_id": "UNKNOWN:throw",
+      "type": "CALLS"
+    },
+    {
       "source_id": "external-repos\\hugo\\internal\\warpc\\warpc.go:Header.init",
       "target_id": "UNKNOWN:errors.New",
       "type": "CALLS"
@@ -164233,6 +165403,191 @@
     {
       "source_id": "external-repos\\hugo\\livereload\\livereload.go:ServeJS",
       "target_id": "UNKNOWN:liveReloadJS",
+      "type": "CALLS"
+    },
+    {
+      "source_id": "external-repos\\hugo\\livereload\\livereload.js:toString",
+      "target_id": "UNKNOWN:throw",
+      "type": "CALLS"
+    },
+    {
+      "source_id": "external-repos\\hugo\\livereload\\livereload.js:toString",
+      "target_id": "UNKNOWN:throw",
+      "type": "CALLS"
+    },
+    {
+      "source_id": "external-repos\\hugo\\livereload\\livereload.js:_classCallCheck",
+      "target_id": "UNKNOWN:throw",
+      "type": "CALLS"
+    },
+    {
+      "source_id": "external-repos\\hugo\\livereload\\livereload.js:_toPrimitive",
+      "target_id": "UNKNOWN:throw",
+      "type": "CALLS"
+    },
+    {
+      "source_id": "external-repos\\hugo\\livereload\\livereload.js:bind",
+      "target_id": "UNKNOWN:throw",
+      "type": "CALLS"
+    },
+    {
+      "source_id": "external-repos\\hugo\\livereload\\livereload.js:fire",
+      "target_id": "UNKNOWN:throw",
+      "type": "CALLS"
+    },
+    {
+      "source_id": "external-repos\\hugo\\livereload\\livereload.js:_classCallCheck",
+      "target_id": "UNKNOWN:throw",
+      "type": "CALLS"
+    },
+    {
+      "source_id": "external-repos\\hugo\\livereload\\livereload.js:_toPrimitive",
+      "target_id": "UNKNOWN:throw",
+      "type": "CALLS"
+    },
+    {
+      "source_id": "external-repos\\hugo\\livereload\\livereload.js:_createForOfIteratorHelper",
+      "target_id": "UNKNOWN:throw",
+      "type": "CALLS"
+    },
+    {
+      "source_id": "external-repos\\hugo\\livereload\\livereload.js:_classCallCheck",
+      "target_id": "UNKNOWN:throw",
+      "type": "CALLS"
+    },
+    {
+      "source_id": "external-repos\\hugo\\livereload\\livereload.js:_toPrimitive",
+      "target_id": "UNKNOWN:throw",
+      "type": "CALLS"
+    },
+    {
+      "source_id": "external-repos\\hugo\\livereload\\livereload.js:_createForOfIteratorHelper",
+      "target_id": "UNKNOWN:throw",
+      "type": "CALLS"
+    },
+    {
+      "source_id": "external-repos\\hugo\\livereload\\livereload.js:_nonIterableRest",
+      "target_id": "UNKNOWN:throw",
+      "type": "CALLS"
+    },
+    {
+      "source_id": "external-repos\\hugo\\livereload\\livereload.js:_classCallCheck",
+      "target_id": "UNKNOWN:throw",
+      "type": "CALLS"
+    },
+    {
+      "source_id": "external-repos\\hugo\\livereload\\livereload.js:_toPrimitive",
+      "target_id": "UNKNOWN:throw",
+      "type": "CALLS"
+    },
+    {
+      "source_id": "external-repos\\hugo\\livereload\\livereload.js:_nonIterableRest",
+      "target_id": "UNKNOWN:throw",
+      "type": "CALLS"
+    },
+    {
+      "source_id": "external-repos\\hugo\\livereload\\livereload.js:_toPrimitive",
+      "target_id": "UNKNOWN:throw",
+      "type": "CALLS"
+    },
+    {
+      "source_id": "external-repos\\hugo\\livereload\\livereload.js:_classCallCheck",
+      "target_id": "UNKNOWN:throw",
+      "type": "CALLS"
+    },
+    {
+      "source_id": "external-repos\\hugo\\livereload\\livereload.js:process",
+      "target_id": "UNKNOWN:throw",
+      "type": "CALLS"
+    },
+    {
+      "source_id": "external-repos\\hugo\\livereload\\livereload.js:process",
+      "target_id": "UNKNOWN:throw",
+      "type": "CALLS"
+    },
+    {
+      "source_id": "external-repos\\hugo\\livereload\\livereload.js:process",
+      "target_id": "UNKNOWN:throw",
+      "type": "CALLS"
+    },
+    {
+      "source_id": "external-repos\\hugo\\livereload\\livereload.js:process",
+      "target_id": "UNKNOWN:throw",
+      "type": "CALLS"
+    },
+    {
+      "source_id": "external-repos\\hugo\\livereload\\livereload.js:_parseMessage",
+      "target_id": "UNKNOWN:throw",
+      "type": "CALLS"
+    },
+    {
+      "source_id": "external-repos\\hugo\\livereload\\livereload.js:_parseMessage",
+      "target_id": "UNKNOWN:throw",
+      "type": "CALLS"
+    },
+    {
+      "source_id": "external-repos\\hugo\\livereload\\livereload.js:_parseMessage",
+      "target_id": "UNKNOWN:throw",
+      "type": "CALLS"
+    },
+    {
+      "source_id": "external-repos\\hugo\\livereload\\livereload.js:_classCallCheck",
+      "target_id": "UNKNOWN:throw",
+      "type": "CALLS"
+    },
+    {
+      "source_id": "external-repos\\hugo\\livereload\\livereload.js:_toPrimitive",
+      "target_id": "UNKNOWN:throw",
+      "type": "CALLS"
+    },
+    {
+      "source_id": "external-repos\\hugo\\livereload\\livereload.js:_createForOfIteratorHelper",
+      "target_id": "UNKNOWN:throw",
+      "type": "CALLS"
+    },
+    {
+      "source_id": "external-repos\\hugo\\livereload\\livereload.js:_classCallCheck",
+      "target_id": "UNKNOWN:throw",
+      "type": "CALLS"
+    },
+    {
+      "source_id": "external-repos\\hugo\\livereload\\livereload.js:_toPrimitive",
+      "target_id": "UNKNOWN:throw",
+      "type": "CALLS"
+    },
+    {
+      "source_id": "external-repos\\hugo\\livereload\\livereload.min.js:e",
+      "target_id": "UNKNOWN:throw",
+      "type": "CALLS"
+    },
+    {
+      "source_id": "external-repos\\hugo\\livereload\\livereload.min.js:h",
+      "target_id": "UNKNOWN:throw",
+      "type": "CALLS"
+    },
+    {
+      "source_id": "external-repos\\hugo\\livereload\\livereload.min.js:n",
+      "target_id": "UNKNOWN:throw",
+      "type": "CALLS"
+    },
+    {
+      "source_id": "external-repos\\hugo\\livereload\\livereload.min.js:r",
+      "target_id": "UNKNOWN:throw",
+      "type": "CALLS"
+    },
+    {
+      "source_id": "external-repos\\hugo\\livereload\\livereload.min.js:s",
+      "target_id": "UNKNOWN:throw",
+      "type": "CALLS"
+    },
+    {
+      "source_id": "external-repos\\hugo\\livereload\\livereload.min.js:s",
+      "target_id": "UNKNOWN:throw",
+      "type": "CALLS"
+    },
+    {
+      "source_id": "external-repos\\hugo\\livereload\\livereload.min.js:y",
+      "target_id": "UNKNOWN:throw",
       "type": "CALLS"
     },
     {
