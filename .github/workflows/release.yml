@@ -1,0 +1,43 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    name: Build and Release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up Go
+        uses: actions/setup-go@v4
+        with:
+          go-version: '1.21'
+
+      - name: Build binaries
+        run: |
+          # Linux
+          GOOS=linux GOARCH=amd64 go build -o pr-impact-analyzer-linux-amd64 cmd/cli/main.go
+          
+          # macOS
+          GOOS=darwin GOARCH=amd64 go build -o pr-impact-analyzer-darwin-amd64 cmd/cli/main.go
+          GOOS=darwin GOARCH=arm64 go build -o pr-impact-analyzer-darwin-arm64 cmd/cli/main.go
+          
+          # Windows
+          GOOS=windows GOARCH=amd64 go build -o pr-impact-analyzer-windows-amd64.exe cmd/cli/main.go
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v1
+        with:
+          files: |
+            pr-impact-analyzer-linux-amd64
+            pr-impact-analyzer-darwin-amd64
+            pr-impact-analyzer-darwin-arm64
+            pr-impact-analyzer-windows-amd64.exe
+            README.md
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

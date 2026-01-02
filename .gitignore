@@ -1,24 +1,49 @@
-# Binaries for programs and plugins
+# Binaries
+pr-impact-analyzer
+pr-impact-analyzer.exe
 *.exe
-*.exe~
 *.dll
 *.so
 *.dylib
 
-# Test binary, built with `go test -c`
+# Test binary
 *.test
 
-# Output of the go coverage tool, specifically when used with LiteIDE
+# Output of the go coverage tool
 *.out
 
-# Dependency directories (remove the comment below to include it)
-# vendor/
+# Dependency directories
+vendor/
 
 # Go workspace file
 go.work
 
-# VS Code
+# IDE
 .vscode/
+.idea/
+*.swp
+*.swo
+*~
 
-# External Repos (Test Lab)
-external-repos/
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary files
+tmp/
+temp/
+
+# External test repos (keep structure, ignore content)
+external-repos/*
+!external-repos/.gitkeep
+
+# Artifacts
+.gemini/
+brain/
+
+# Environment variables
+.env
+.env.local
