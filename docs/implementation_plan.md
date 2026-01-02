@@ -12,7 +12,16 @@ We are selling **Maintenance as a Service**, not just software.
     *   Latest standards (Terraform providers, gRPC, GraphQL).
 *   **The Value**: "Don't waste expensive engineering hours maintaining a parser. Buy the specialist tool that evolves with your stack."
 
+## Innovation Strategy: Hybrid Intelligence (AI)
+We will use AI, but strategically.
+*   **Why not GPU/TPU?** Our problem is "Graph Traversal", which is CPU-bound and very fast for codebases. GPUs are for matrix math (training models). Using them would just burn money.
+*   **The Killer Feature**: **"Deterministic Accuracy + Generative Explanation"**.
+    *   **The Engine (Tree-sitter)**: Finds the *exact* dependency. ("Line 50 calls Service B"). **100% Truth.**
+    *   **The Agent (LLM)**: Explains the *risk* like a human. ("Since Service B is critical, this change might cause a P0 outage.").
+    *   *Competitors*: They either do regex (dumb) or pure AI (hallucinates). We do **Verified AI**.
+
 ## Architecture (Revised: Agentic CLI)
+
 
 We will focus purely on the **Intelligent CLI** that runs in CI. No hosted dashboard is required for the MVP. The "Product" is the **PR Comment**.
 

@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PR Impact Analysis</title>
+    <script type="module">
+      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+      mermaid.initialize({ startOnLoad: true });
+    </script>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        .node { stroke: #333; fill: #fff; }
+        .critical { fill: #ffcccc; stroke: #ff0000; }
+    </style>
+</head>
+<body>
+    <h1>PR Impact Analysis 🛡️</h1>
+    <p>Visualizing dependencies and reachability.</p>
+    
+    <div class="mermaid">
+        graph TD
+            external_repos_hugo_bufferpool_bufpool_test_go_TestBufferPool[&#34;external-repos\hugo\bufferpool\bufpool_test.go:TestBufferPool&#34;] --&gt; UNKNOWN_GetBuffer[&#34;UNKNOWN:GetBuffer&#34;]
+    external_repos_hugo_bufferpool_bufpool_test_go_TestBufferPool[&#34;external-repos\hugo\bufferpool\bufpool_test.go:TestBufferPool&#34;] --&gt; UNKNOWN_PutBuffer[&#34;UNKNOWN:PutBuffer&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_go_New[&#34;external-repos\hugo\cache\dynacache\dynacache.go:New&#34;] --&gt; UNKNOWN_panic[&#34;UNKNOWN:panic&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_go_New[&#34;external-repos\hugo\cache\dynacache\dynacache.go:New&#34;] --&gt; UNKNOWN_make[&#34;UNKNOWN:make&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_go_OptionsPartition_WeightFraction[&#34;external-repos\hugo\cache\dynacache\dynacache.go:OptionsPartition.WeightFraction&#34;] --&gt; UNKNOWN_float64[&#34;UNKNOWN:float64&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_go_OptionsPartition_CalculateMaxSize[&#34;external-repos\hugo\cache\dynacache\dynacache.go:OptionsPartition.CalculateMaxSize&#34;] --&gt; UNKNOWN_int[&#34;UNKNOWN:int&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_go_OptionsPartition_CalculateMaxSize[&#34;external-repos\hugo\cache\dynacache\dynacache.go:OptionsPartition.CalculateMaxSize&#34;] --&gt; UNKNOWN_float64[&#34;UNKNOWN:float64&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_go_Cache_ClearMatching[&#34;external-repos\hugo\cache\dynacache\dynacache.go:Cache.ClearMatching&#34;] --&gt; UNKNOWN_panic[&#34;UNKNOWN:panic&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_go_Cache_ClearMatching[&#34;external-repos\hugo\cache\dynacache\dynacache.go:Cache.ClearMatching&#34;] --&gt; UNKNOWN_len[&#34;UNKNOWN:len&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_go_Cache_ClearMatching[&#34;external-repos\hugo\cache\dynacache\dynacache.go:Cache.ClearMatching&#34;] --&gt; UNKNOWN_predicatePartition[&#34;UNKNOWN:predicatePartition&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_go_Cache_ClearOnRebuild[&#34;external-repos\hugo\cache\dynacache\dynacache.go:Cache.ClearOnRebuild&#34;] --&gt; UNKNOWN_len[&#34;UNKNOWN:len&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_go_Cache_ClearOnRebuild[&#34;external-repos\hugo\cache\dynacache\dynacache.go:Cache.ClearOnRebuild&#34;] --&gt; UNKNOWN_len[&#34;UNKNOWN:len&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_go_Cache_Keys[&#34;external-repos\hugo\cache\dynacache\dynacache.go:Cache.Keys&#34;] --&gt; UNKNOWN_predicate[&#34;UNKNOWN:predicate&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_go_Cache_Keys[&#34;external-repos\hugo\cache\dynacache\dynacache.go:Cache.Keys&#34;] --&gt; UNKNOWN_append[&#34;UNKNOWN:append&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_go_calculateMaxSizePerPartition[&#34;external-repos\hugo\cache\dynacache\dynacache.go:calculateMaxSizePerPartition&#34;] --&gt; UNKNOWN_panic[&#34;UNKNOWN:panic&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_go_calculateMaxSizePerPartition[&#34;external-repos\hugo\cache\dynacache\dynacache.go:calculateMaxSizePerPartition&#34;] --&gt; UNKNOWN_panic[&#34;UNKNOWN:panic&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_go_calculateMaxSizePerPartition[&#34;external-repos\hugo\cache\dynacache\dynacache.go:calculateMaxSizePerPartition&#34;] --&gt; UNKNOWN_float64[&#34;UNKNOWN:float64&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_go_calculateMaxSizePerPartition[&#34;external-repos\hugo\cache\dynacache\dynacache.go:calculateMaxSizePerPartition&#34;] --&gt; UNKNOWN_float64[&#34;UNKNOWN:float64&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_go_calculateMaxSizePerPartition[&#34;external-repos\hugo\cache\dynacache\dynacache.go:calculateMaxSizePerPartition&#34;] --&gt; UNKNOWN_int[&#34;UNKNOWN:int&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_go_calculateMaxSizePerPartition[&#34;external-repos\hugo\cache\dynacache\dynacache.go:calculateMaxSizePerPartition&#34;] --&gt; UNKNOWN_float64[&#34;UNKNOWN:float64&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_go_calculateMaxSizePerPartition[&#34;external-repos\hugo\cache\dynacache\dynacache.go:calculateMaxSizePerPartition&#34;] --&gt; UNKNOWN_float64[&#34;UNKNOWN:float64&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_go_Cache_adjustCurrentMaxSize[&#34;external-repos\hugo\cache\dynacache\dynacache.go:Cache.adjustCurrentMaxSize&#34;] --&gt; UNKNOWN_len[&#34;UNKNOWN:len&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_go_Cache_adjustCurrentMaxSize[&#34;external-repos\hugo\cache\dynacache\dynacache.go:Cache.adjustCurrentMaxSize&#34;] --&gt; UNKNOWN_calculateMaxSizePerPartition[&#34;UNKNOWN:calculateMaxSizePerPartition&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_go_Cache_adjustCurrentMaxSize[&#34;external-repos\hugo\cache\dynacache\dynacache.go:Cache.adjustCurrentMaxSize&#34;] --&gt; UNKNOWN_len[&#34;UNKNOWN:len&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_go_Cache_start[&#34;external-repos\hugo\cache\dynacache\dynacache.go:Cache.start&#34;] --&gt; UNKNOWN_make[&#34;UNKNOWN:make&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_go_Cache_start[&#34;external-repos\hugo\cache\dynacache\dynacache.go:Cache.start&#34;] --&gt; UNKNOWN_close[&#34;UNKNOWN:close&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_go_GetOrCreatePartition[&#34;external-repos\hugo\cache\dynacache\dynacache.go:GetOrCreatePartition&#34;] --&gt; UNKNOWN_panic[&#34;UNKNOWN:panic&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_go_GetOrCreatePartition[&#34;external-repos\hugo\cache\dynacache\dynacache.go:GetOrCreatePartition&#34;] --&gt; UNKNOWN_panic[&#34;UNKNOWN:panic&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_go_GetOrCreatePartition[&#34;external-repos\hugo\cache\dynacache\dynacache.go:GetOrCreatePartition&#34;] --&gt; UNKNOWN_panic[&#34;UNKNOWN:panic&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_go_doGetOrCreateWitTimeout[&#34;external-repos\hugo\cache\dynacache\dynacache.go:doGetOrCreateWitTimeout&#34;] --&gt; UNKNOWN_make[&#34;UNKNOWN:make&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_go_doGetOrCreateWitTimeout[&#34;external-repos\hugo\cache\dynacache\dynacache.go:doGetOrCreateWitTimeout&#34;] --&gt; UNKNOWN_make[&#34;UNKNOWN:make&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_go_doGetOrCreateWitTimeout[&#34;external-repos\hugo\cache\dynacache\dynacache.go:doGetOrCreateWitTimeout&#34;] --&gt; UNKNOWN_recover[&#34;UNKNOWN:recover&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_go_clearMatching[&#34;external-repos\hugo\cache\dynacache\dynacache.go:clearMatching&#34;] --&gt; UNKNOWN_predicate[&#34;UNKNOWN:predicate&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_go_clearOnRebuild[&#34;external-repos\hugo\cache\dynacache\dynacache.go:clearOnRebuild&#34;] --&gt; UNKNOWN_len[&#34;UNKNOWN:len&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_go_clearOnRebuild[&#34;external-repos\hugo\cache\dynacache\dynacache.go:clearOnRebuild&#34;] --&gt; UNKNOWN_predicate[&#34;UNKNOWN:predicate&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_go_clearOnRebuild[&#34;external-repos\hugo\cache\dynacache\dynacache.go:clearOnRebuild&#34;] --&gt; UNKNOWN_shouldDelete[&#34;UNKNOWN:shouldDelete&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_go_Keys[&#34;external-repos\hugo\cache\dynacache\dynacache.go:Keys&#34;] --&gt; UNKNOWN_append[&#34;UNKNOWN:append&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_go_stats_adjustCurrentMaxSize[&#34;external-repos\hugo\cache\dynacache\dynacache.go:stats.adjustCurrentMaxSize&#34;] --&gt; UNKNOWN_int[&#34;UNKNOWN:int&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_go_stats_adjustCurrentMaxSize[&#34;external-repos\hugo\cache\dynacache\dynacache.go:stats.adjustCurrentMaxSize&#34;] --&gt; UNKNOWN_float64[&#34;UNKNOWN:float64&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_go_stats_adjustCurrentMaxSize[&#34;external-repos\hugo\cache\dynacache\dynacache.go:stats.adjustCurrentMaxSize&#34;] --&gt; UNKNOWN_int[&#34;UNKNOWN:int&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_test_go_TestCache[&#34;external-repos\hugo\cache\dynacache\dynacache_test.go:TestCache&#34;] --&gt; UNKNOWN_New[&#34;UNKNOWN:New&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_test_go_TestCache[&#34;external-repos\hugo\cache\dynacache\dynacache_test.go:TestCache&#34;] --&gt; UNKNOWN_New[&#34;UNKNOWN:New&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_test_go_TestCalculateMaxSizePerPartition[&#34;external-repos\hugo\cache\dynacache\dynacache_test.go:TestCalculateMaxSizePerPartition&#34;] --&gt; UNKNOWN_calculateMaxSizePerPartition[&#34;UNKNOWN:calculateMaxSizePerPartition&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_test_go_TestCalculateMaxSizePerPartition[&#34;external-repos\hugo\cache\dynacache\dynacache_test.go:TestCalculateMaxSizePerPartition&#34;] --&gt; UNKNOWN_calculateMaxSizePerPartition[&#34;UNKNOWN:calculateMaxSizePerPartition&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_test_go_TestCalculateMaxSizePerPartition[&#34;external-repos\hugo\cache\dynacache\dynacache_test.go:TestCalculateMaxSizePerPartition&#34;] --&gt; UNKNOWN_calculateMaxSizePerPartition[&#34;UNKNOWN:calculateMaxSizePerPartition&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_test_go_TestCalculateMaxSizePerPartition[&#34;external-repos\hugo\cache\dynacache\dynacache_test.go:TestCalculateMaxSizePerPartition&#34;] --&gt; UNKNOWN_calculateMaxSizePerPartition[&#34;UNKNOWN:calculateMaxSizePerPartition&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_test_go_TestCleanKey[&#34;external-repos\hugo\cache\dynacache\dynacache_test.go:TestCleanKey&#34;] --&gt; UNKNOWN_CleanKey[&#34;UNKNOWN:CleanKey&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_test_go_TestCleanKey[&#34;external-repos\hugo\cache\dynacache\dynacache_test.go:TestCleanKey&#34;] --&gt; UNKNOWN_CleanKey[&#34;UNKNOWN:CleanKey&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_test_go_TestCleanKey[&#34;external-repos\hugo\cache\dynacache\dynacache_test.go:TestCleanKey&#34;] --&gt; UNKNOWN_CleanKey[&#34;UNKNOWN:CleanKey&#34;]
+    external_repos_hugo_cache_dynacache_dynacache_test_go_TestCleanKey[&#34;external-repos\hugo\cache\dynacache\dynacache_test.go:TestCleanKey&#34;] --&gt; UNKNOWN_CleanKey[&#34;UNKNOWN:CleanKey&#34;]
+
+    </div>
+</body>
+</html>
