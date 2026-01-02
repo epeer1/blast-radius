@@ -59,23 +59,37 @@ func (s *GoScanner) Scan(path string, content []byte, g *graph.Graph) error {
 
 		// Detect Calls (Edges)
 		// Only if we are inside a function
+		// Detect Calls (Edges)
 		if currentFunc != "" {
 			if call, ok := n.(*ast.CallExpr); ok {
+				var targetName string
+
+				// Case 1: Simple Local Call -> foo()
 				if funIdent, ok := call.Fun.(*ast.Ident); ok {
-					// Simple call: "foo()"
-					targetName := funIdent.Name
-					// Approximate ID (In a real semantic analyzer, we'd resolve imports)
-					// For MVP, we assume it's in the same package/file or globally unique
-					// targetID := filepath.Dir(path) + string(filepath.Separator) + targetName
+					targetName = funIdent.Name
+				}
 
-					// Often we don't know the file yet, so we'll make an "Imprecise" node or just link by name
-					// For this MVP, let's link to a hypothetical ID.
-					// A better approach for MVP:
-					// Just record the name dependency
+				// Case 2: Package/Method Call -> fmt.Println() or obj.Method()
+				if funSel, ok := call.Fun.(*ast.SelectorExpr); ok {
+					// We need the X part (the package or object)
+					if xIdent, ok := funSel.X.(*ast.Ident); ok {
+						targetName = xIdent.Name + "." + funSel.Sel.Name
+					} else {
+						// Complex chain (e.g. foo.bar.Baz()), just take the last part for MVP
+						targetName = "Complex." + funSel.Sel.Name
+					}
+				}
 
-					// Let's create a placeholder node for the target if it doesn't exist
-					// Note: This is weak sauce. Better to do a 2-pass scan.
-					// But for now, we just record the edge.
+				if targetName != "" {
+					// 3. ENHANCED ANALYSIS: Panic Argument Inspection
+					// Distinguish 'Guard Clause' (panic("text")) from 'Runtime Crash' (panic(err))
+					if targetName == "panic" && len(call.Args) > 0 {
+						if _, isString := call.Args[0].(*ast.BasicLit); isString {
+							targetName = "panic:invariant" // Defensive coding (Low Risk)
+						} else {
+							targetName = "panic:runtime" // Real crash risk
+						}
+					}
 
 					g.AddEdge(currentFunc, "UNKNOWN:"+targetName, graph.EdgeTypeCalls)
 				}
