@@ -1,14 +1,14 @@
 package main
 
 import (
+	"blast-radius/internal/context"
+	"blast-radius/internal/llm"
+	"blast-radius/internal/report"
 	"bufio"
 	"fmt"
 	"os"
 	"os/exec"
 	"path/filepath"
-	"pr-impact-analyzer/internal/context"
-	"pr-impact-analyzer/internal/llm"
-	"pr-impact-analyzer/internal/report"
 	"regexp"
 	"strconv"
 	"strings"

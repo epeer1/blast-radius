@@ -1,4 +1,4 @@
-module pr-impact-analyzer
+module blast-radius
 
 go 1.24.3
 
