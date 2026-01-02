@@ -41,9 +41,11 @@ export ANTHROPIC_API_KEY="sk-ant-..."
 
 **Best For**: General-purpose analysis, fast responses.
 
-**Recommended Models**:
-- `gpt-4o` (Best balance of speed and quality)
-- `gpt-4-turbo` (Cheaper, still very good)
+**Recommended Models** (2026):
+- `gpt-5.2` (Latest, most advanced)
+- `gpt-5.2-thinking` (Best for complex reasoning)
+- `gpt-5` (Previous generation, still excellent)
+- `gpt-4o` (Fast and cost-effective)
 
 **Example**:
 ```bash
@@ -54,11 +56,11 @@ export ANTHROPIC_API_KEY="sk-ant-..."
   --api-key $OPENAI_API_KEY
 ```
 
-**Model Documentation:**
-- 📚 [OpenAI Models](https://platform.openai.com/docs/models) - `gpt-4o`, `gpt-4-turbo`, `gpt-3.5-turbo`
-- 📚 [Anthropic Models](https://docs.anthropic.com/en/docs/about-claude/models) - `claude-3-5-sonnet`, `claude-3-opus`
-- 📚 [Google Gemini Models](https://ai.google.dev/gemini-api/docs/models/gemini) - `gemini-2.0-flash-exp`, `gemini-1.5-pro`
-- 📚 [Ollama Models](https://ollama.com/library) - `qwen2.5-coder:32b`, `deepseek-coder-v2`, `llama3.1:70b`
+**Model Documentation** (Updated 2026):
+- 📚 [OpenAI Models](https://platform.openai.com/docs/models) - `gpt-5.2`, `gpt-5.2-thinking`, `gpt-5`
+- 📚 [Anthropic Models](https://docs.anthropic.com/en/docs/about-claude/models) - `claude-opus-4.5`, `claude-sonnet-4.5`
+- 📚 [Google Gemini Models](https://ai.google.dev/gemini-api/docs/models/gemini) - `gemini-3-pro`, `gemini-3-flash`, `gemini-2.5-pro`
+- 📚 [Ollama Models](https://ollama.com/library) - `qwen3-coder`, `deepseek-v3`, `deepseek-coder-v2`
 
 **Azure OpenAI**:
 ```bash
@@ -74,9 +76,10 @@ export ANTHROPIC_API_KEY="sk-ant-..."
 
 **Best For**: Deep code understanding, security analysis, architectural review.
 
-**Recommended Models**:
-- `claude-3-5-sonnet-20240620` (Best for code, default)
-- `claude-3-opus-20240229` (Most powerful, slower)
+**Recommended Models** (2026):
+- `claude-opus-4.5` (Latest, most powerful)
+- `claude-sonnet-4.5` (Best balance, recommended)
+- `claude-haiku-4.5` (Fastest, cost-effective)
 
 **Example**:
 ```bash
@@ -96,9 +99,10 @@ export ANTHROPIC_API_KEY="sk-ant-..."
 
 **Best For**: Long context windows, multimodal analysis, Google Cloud integration.
 
-**Recommended Models**:
-- `gemini-1.5-pro` (Best for code, 1M token context, default)
-- `gemini-1.5-flash` (Faster, cheaper, still very good)
+**Recommended Models** (2026):
+- `gemini-3-pro` (Latest, most powerful, best for complex reasoning)
+- `gemini-3-flash` (Fast and efficient, recommended)
+- `gemini-2.5-pro` (Previous gen, 1M token context, still excellent)
 
 **Example**:
 ```bash
@@ -120,10 +124,11 @@ export GEMINI_API_KEY="AIza..."
 
 **Best For**: Privacy-sensitive environments, air-gapped systems, cost-free operation.
 
-**Recommended Models**:
-- `llama3.1:70b` (Best quality)
-- `codellama:34b` (Code-specialized)
-- `mistral:latest` (Fast, good balance)
+**Recommended Models** (2026):
+- `qwen3-coder` (Best for code, state-of-the-art)
+- `deepseek-v3` (Excellent reasoning and coding)
+- `deepseek-coder-v2` (90%+ on HumanEval benchmark)
+- `llama3.1:70b` (Strong general-purpose)
 
 **Setup**:
 ```bash
@@ -229,11 +234,12 @@ analyze:
 
 | Use Case | Provider | Model | Why |
 |----------|----------|-------|-----|
-| **Best Overall** | Anthropic | `claude-3-5-sonnet` | Superior code understanding |
-| **Fastest** | OpenAI | `gpt-4o` | Low latency, good quality |
-| **Long Context** | Google | `gemini-1.5-pro` | 1M token window, entire codebase |
-| **Privacy** | Ollama | `llama3.1:70b` | Runs locally, no external calls |
-| **Cost-Effective** | OpenAI | `gpt-4-turbo` | Cheaper than GPT-4o |
+| **Best Overall** | OpenAI | `gpt-5.2-thinking` | Most advanced reasoning |
+| **Best for Code** | Anthropic | `claude-opus-4.5` | Superior code understanding |
+| **Fastest** | Google | `gemini-3-flash` | Low latency, excellent quality |
+| **Long Context** | Google | `gemini-2.5-pro` | 1M token window, entire codebase |
+| **Privacy** | Ollama | `qwen3-coder` | Best local coding model |
+| **Cost-Effective** | Anthropic | `claude-haiku-4.5` | Fast and affordable |
 | **Enterprise** | Azure OpenAI | `gpt-4o` | Compliance + control |
 
 ## Output Format
